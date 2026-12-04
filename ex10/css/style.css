@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: #e7ecf2;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+}
+
+.the-form {
+  width: 660px;
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+
+.the-form header {
+  padding: 20px 26px;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.the-form header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.the-form header p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: #d6ebe8;
+}
+
+.form-body {
+  display: grid;
+  gap: 16px;
+  padding: 26px;
+}
+
+.dong-2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.truong label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.truong input,
+.truong select,
+.truong textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.truong input,
+.truong select {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.truong textarea {
+  padding: 6px 12px;
+  line-height: 1.2;
+  resize: vertical;
+}
+
+.truong input:focus,
+.truong select:focus,
+.truong textarea:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.hang-checkbox {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.hang-checkbox input {
+  justify-self: center;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.hang-checkbox label {
+  width: 150px;
+  font-size: 15px;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.hang-nut {
+  display: flex;
+  gap: 12px;
+}
+
+.hang-nut button {
+  height: 38px;
+  padding: 0 22px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hang-nut button[type="submit"] {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.hang-nut button[type="submit"]:hover {
+  background: #0b5f59;
+}
+
+.hang-nut button[type="reset"] {
+  background: #e2e8f0;
+  color: #1f2937;
+}
+
+.hang-nut button[type="reset"]:hover {
+  background: #d3dbe6;
+}
+
+@media (max-width: 620px) {
+  .dong-2-cot {
+    grid-template-columns: 1fr;
+  }
+
+  .hang-checkbox {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+
+  .hang-checkbox input {
+    justify-self: start;
+  }
+
+  .hang-checkbox label {
+    width: auto;
+  }
+}
