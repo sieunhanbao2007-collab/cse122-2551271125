@@ -1,0 +1,172 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #222222;
+    min-height: 100vh;
+}
+
+.portal-layout {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 200px 1fr 180px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "banner banner banner"
+        "menu main qc";
+}
+
+/* 1. Vùng Banner trên cùng */
+.banner {
+    grid-area: banner;
+    background-color: #C62828;
+    background-image: linear-gradient(to right, rgba(198, 40, 40, 0.92), rgba(198, 40, 40, 0.72)), url("../images/Nen_banner.jpg");
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.banner-logo {
+    height: 52px;
+    width: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+.banner h1 {
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* 2. Vùng Menu dọc bên trái */
+.menu {
+    grid-area: menu;
+    background: linear-gradient(180deg, #C62828 0%, #8E0000 100%);
+    padding: 12px 0;
+}
+
+.menu ul {
+    list-style: none;
+}
+
+.menu li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.menu a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 13px 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.menu a:hover,
+.menu a.active {
+    background-color: rgba(0, 0, 0, 0.22);
+    padding-left: 20px;
+}
+
+/* 3. Vùng Nội dung chính ở giữa */
+.main {
+    grid-area: main;
+    background-color: #ffffff;
+    background-image: url("../images/Nen6.GIF");
+    background-repeat: repeat;
+    padding: 24px 28px;
+}
+
+.main h2 {
+    color: #B71C1C;
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.sub-nav {
+    background-color: #FFE082;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333333;
+}
+
+.content-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.content-card .instruction {
+    font-size: 15px;
+    margin-bottom: 18px;
+    color: #333333;
+}
+
+.sample-output {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #111111;
+    padding-bottom: 10px;
+}
+
+/* 4. Vùng Quảng cáo bên phải */
+.qc {
+    grid-area: qc;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    background-color: #fafafa;
+    border-left: 1px solid #eeeeee;
+}
+
+.qc img {
+    width: 100%;
+    max-width: 145px;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Quy tắc @media gộp về 1 cột trên thiết bị di động */
+@media (max-width: 768px) {
+    .portal-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "banner"
+            "menu"
+            "main"
+            "qc";
+    }
+
+    .qc {
+        flex-direction: row;
+        justify-content: center;
+        border-left: none;
+        border-top: 1px solid #eeeeee;
+    }
+}
