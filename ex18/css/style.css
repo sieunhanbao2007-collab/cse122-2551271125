@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #fff;
+  padding: 24px;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 16px;
+}
+
+h1 {
+  color: #E65100;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+  color: #E65100;
+}
+
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.cot-bai .noi-dung p {
+  text-align: justify;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.cot-bai p:first-of-type::first-letter {
+  float: left;
+  font-size: 3rem;
+  line-height: 0.85;
+  padding-right: 8px;
+  padding-top: 2px;
+  color: #E65100;
+  font-weight: bold;
+}
+
+.hinh-anh {
+  text-align: center;
+}
+
+.hinh-anh img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.hinh-anh figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: italic;
+  color: #555;
+}
+
+aside.huong-vi {
+  border: 2px solid #2E7D32;
+  background-color: #f4fbf4;
+  padding: 16px 20px;
+  border-radius: 6px;
+}
+
+aside.huong-vi h2 {
+  color: #2E7D32;
+  font-style: italic;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+aside.huong-vi ul {
+  columns: 2;
+  -webkit-columns: 2;
+  -moz-columns: 2;
+  column-gap: 32px;
+  list-style: none;
+  padding-left: 0;
+}
+
+aside.huong-vi li {
+  break-inside: avoid;
+  margin-bottom: 6px;
+  padding-left: 18px;
+  background: url("../images/icon_list_c.gif") no-repeat left 6px;
+  background-size: 10px 10px;
+  font-size: 15.5px;
+}
