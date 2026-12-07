@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 20: Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng -->
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <filter id="song">
+                <feTurbulence type="turbulence" baseFrequency="0.02 0.05" numOctaves="2" result="turbulence" />
+                <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <main class="container">
+        <div class="khung-anh">
+            <img id="anh-hieu-ung" class="fx-gray" src="images/hoahong.gif" alt="Hoa hồng">
+            <p class="chu-nghe-thuat">Special For You</p>
+        </div>
+
+        <div class="thanh-nut" id="thanh-nut">
+            <button type="button" class="nut active" data-fx="fx-gray">Gray</button>
+            <button type="button" class="nut" data-fx="fx-xray">Xray</button>
+            <button type="button" class="nut" data-fx="fx-invert">Invert</button>
+            <button type="button" class="nut" data-fx="fx-fliph">FlipH</button>
+            <button type="button" class="nut" data-fx="fx-flipv">FlipV</button>
+            <button type="button" class="nut" data-fx="fx-glow">Glow</button>
+            <button type="button" class="nut" data-fx="fx-shadow">Shadow</button>
+            <button type="button" class="nut" data-fx="fx-bold-shadow">Bold Shadow</button>
+            <button type="button" class="nut" data-fx="fx-dropshadow">DropShadow</button>
+            <button type="button" class="nut" data-fx="fx-blur">Blur</button>
+            <button type="button" class="nut" data-fx="fx-wave">Wave</button>
+            <button type="button" class="nut" data-fx="fx-mask">Mask</button>
+            <button type="button" class="nut" data-fx="fx-alpha">Alpha</button>
+        </div>
+    </main>
+
+    <script>
+        const anh = document.getElementById("anh-hieu-ung");
+        const cacNut = document.querySelectorAll(".thanh-nut .nut");
+
+        cacNut.forEach(function (nut) {
+            nut.addEventListener("click", function () {
+                cacNut.forEach(function (item) {
+                    item.classList.remove("active");
+                });
+                nut.classList.add("active");
+                anh.className = nut.getAttribute("data-fx");
+            });
+        });
+    </script>
+</body>
+</html>
